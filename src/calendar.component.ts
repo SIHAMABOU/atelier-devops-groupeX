@@ -63,7 +63,7 @@ interface CalendarDay {
     }
 
     .nav-button {
-      background: #f0f0f0;
+      background: #e02c2c;
       border: none;
       border-radius: 8px;
       width: 40px;

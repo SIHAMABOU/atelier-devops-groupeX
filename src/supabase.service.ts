@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
-
+import { environment } from './environments/environment';
 export interface Note {
   id?: string;
   date: string;
@@ -16,10 +16,10 @@ export interface Note {
 export class SupabaseService {
   private supabase: SupabaseClient;
 
-  constructor() {
+   constructor() {
     this.supabase = createClient(
-      'https://tifzpikozynkynghzddy.supabase.co',
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRpZnpwaWtvenlua3luZ2h6ZGR5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA1MDY3MTcsImV4cCI6MjA4NjA4MjcxN30.kQEkMUeK9k3V887G6aNATDMPAXH27R-AIepz3jT7i-Y'
+      environment.supabaseUrl,
+      environment.supabaseAnonKey
     );
   }
 
